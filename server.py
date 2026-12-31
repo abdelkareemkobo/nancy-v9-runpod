@@ -787,7 +787,8 @@ def _load_v9():
             cidx_list = cidx.detach().cpu().tolist() if hasattr(cidx, "detach") else list(cidx)
             wav_truncated = [False] * len(texts)
             for chunk_i, wav_i in enumerate(cidx_list):
-                idx_int = int(wav_i)
+                raw_idx = wav_i[0] if isinstance(wav_i, (tuple, list)) and wav_i else wav_i
+                idx_int = int(raw_idx)
                 if 0 <= idx_int < len(wav_truncated) and chunk_i < len(seq_truncated) and seq_truncated[chunk_i]:
                     wav_truncated[idx_int] = True
         else:
